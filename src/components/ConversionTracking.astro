@@ -2,6 +2,9 @@
 // Sends enquiry events to the Meta pixel (loaded by GTM) and to the GTM dataLayer.
 //   Calendly call booked     -> Lead + Schedule   (calendly_scheduled)
 //   Qualified WhatsApp chat  -> Lead + Contact    (whatsapp_lead; sent by WhatsAppQualifier)
+//   Calendly booked, or WhatsApp button pressed (qualifier opened)
+//                            -> QualifiedEnquiry  (custom; Sales-objective campaigns can't
+//                                                  optimise for Lead, so they use this)
 //   WhatsApp / email / phone -> Contact           (contact_click)
 //   Calendly opened          -> BookingStarted    (calendly_open)
 //   PDF downloaded           -> GuideDownload     (guide_download)
@@ -74,6 +77,7 @@
       var params = { content_name: 'Calendly call', content_category: page };
       track('Lead', params, 'calendly_scheduled');
       track('Schedule', params, 'calendly_scheduled_schedule');
+      track('QualifiedEnquiry', params, 'qualified_enquiry', true);
     });
   })();
 </script>

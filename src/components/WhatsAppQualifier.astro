@@ -213,6 +213,8 @@
       document.documentElement.classList.add('waq-lock');
       render();
       track('WhatsAppQualifierStart', { content_category: page }, 'whatsapp_qualifier_start', true);
+      // Sales-objective campaigns optimise for this: a WhatsApp button press or a booked call.
+      track('QualifiedEnquiry', { content_name: 'WhatsApp', content_category: page }, 'qualified_enquiry', true);
     }
 
     function close() {
