@@ -14,7 +14,7 @@ export const areas: Record<string, AreaSummary> = {
     name: 'Canggu',
     href: '/invest/canggu/',
     entry: '$150K–$200K',
-    grossYield: '15–20%',
+    grossYield: '14–15%',
     growth: '3–5× over the last decade',
     bestFor: 'Liquidity and an easy resale',
   },

@@ -51,12 +51,12 @@ const roiLevers = [
 ];
 
 const areaYields = [
-  { area: 'Canggu',     entry: '$380,000', gross: '14.8%', note: 'Deepest short-term rental demand, year-round occupancy' },
-  { area: 'Pererenan',  entry: '$320,000', gross: '13.9%', note: 'Canggu overflow, lower entry, similar guest profile' },
+  { area: 'Canggu', href: '/invest/canggu/', entry: '$380,000', gross: '14.8%', note: 'Deepest short-term rental demand, year-round occupancy' },
+  { area: 'Pererenan', href: '/invest/pererenan/', entry: '$320,000', gross: '13.9%', note: 'Canggu overflow, lower entry, similar guest profile' },
   { area: 'Seminyak',   entry: '$420,000', gross: '13.1%', note: 'Mature luxury market, premium nightly rates' },
-  { area: 'Uluwatu',    entry: '$395,000', gross: '12.4%', note: 'Clifftop premium, strong capital preservation' },
-  { area: 'Sanur',      entry: '$265,000', gross: '11.6%', note: 'Family and long-stay market, steadier occupancy' },
-  { area: 'Kedungu',    entry: '$240,000', gross: '11.2%', note: 'Early pricing, 12 to 18 month rental ramp-up' },
+  { area: 'Uluwatu', href: '/invest/uluwatu/', entry: '$395,000', gross: '12.4%', note: 'Clifftop premium, strong capital preservation' },
+  { area: 'Sanur', href: '/invest/sanur/', entry: '$265,000', gross: '11.6%', note: 'Family and long-stay market, steadier occupancy' },
+  { area: 'Kedungu', href: '/invest/kedungu/', entry: '$240,000', gross: '11.2%', note: 'Early pricing, 12 to 18 month rental ramp-up' },
 ];
 
 const hiddenCosts = [
@@ -109,6 +109,10 @@ const calcFaqs = [
     a: 'Budget 15 to 25 percent of gross rental income for professional management, around 300 to 600 dollars a month in fixed running costs for freelance housekeeping, pool and garden care, electricity, internet, the banjar fee and land tax, and 10 percent tax on room revenue (PB1, the regional hotel tax in Badung). A PT PMA also pays corporate tax on its profit, so confirm your position with an advisor.',
   },
   {
+    q: 'Can I use this calculator for a villa in Lombok?',
+    a: 'Yes. The maths is the same, only the inputs change. AirDNA puts the Central Lombok short-let market, which covers Kuta and Mandalika, at about 60 percent occupancy and about 108 dollars a night across all listing types in 2026. Start your occupancy at 55 to 60 percent rather than the Bali default of 72, take the nightly rate from finished villas of the same size near the one you are looking at, and check the regional hotel tax rate with the regency, because the 10 percent default is the Badung rate.',
+  },
+  {
     q: 'Is rental income in Bali taxed?',
     a: 'Yes. Short-term villa rentals in Badung, which covers Canggu, Seminyak and Uluwatu, pay a 10 percent regional hotel tax (PB1) on room revenue. Individuals who let property also face a 10 percent final income tax on rental income. A PT PMA company is assessed under corporate tax rules on its profit as well. Confirm your own position with a tax advisor. Separately, spending 183 days or more in Indonesia in a twelve month period makes you an Indonesian tax resident, assessed on worldwide income.',
   },
@@ -117,7 +121,7 @@ const calcFaqs = [
 const softwareSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Bali Property ROI & Rental Yield Calculator",
+  "name": "Bali Villa Rental Yield & ROI Calculator",
   "url": `${SITE_URL}/bali-roi-calculator/`,
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
@@ -142,14 +146,14 @@ const breadcrumbSchema = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
-    { "@type": "ListItem", "position": 2, "name": "Bali Property ROI Calculator", "item": `${SITE_URL}/bali-roi-calculator/` },
+    { "@type": "ListItem", "position": 2, "name": "Bali Villa Rental Yield Calculator", "item": `${SITE_URL}/bali-roi-calculator/` },
   ]
 });
 ---
 
 <BaseLayout
-  title="Bali Rental Yield & ROI Calculator 2026 | Ayla Property"
-  description="Free Bali rental yield calculator. See gross yield, net yield, annual income and payback period on any villa. Bali averages 10.6% gross against 3.2% in Sydney and 2.8% in Singapore."
+  title="Bali Villa Rental Yield & ROI Calculator 2026 | Ayla Property"
+  description="Free Bali villa rental yield and ROI calculator. Put in the price, nightly rate and occupancy to see gross yield, net yield and payback. Works for Lombok too. Bali averages 10.6% gross."
   ogType="website"
   ogImage="/og-image.jpg"
 >
@@ -165,7 +169,7 @@ const breadcrumbSchema = JSON.stringify({
 
   <section class="calc-hero">
     <div class="container">
-      <h1>Bali Property<br /><span class="grad-text">ROI Calculator</span></h1>
+      <h1>Bali Villa Rental Yield<br /><span class="grad-text">&amp; ROI Calculator</span></h1>
       <p>Enter your numbers to see gross yield, net yield, annual income, and how long until your investment pays for itself.</p>
     </div>
   </section>
@@ -403,7 +407,7 @@ const breadcrumbSchema = JSON.stringify({
           <tbody>
             {areaYields.map((a) => (
               <tr>
-                <th scope="row">{a.area}</th>
+                <th scope="row">{a.href ? <a href={a.href}>{a.area}</a> : a.area}</th>
                 <td>{a.entry}</td>
                 <td class="num">{a.gross}</td>
                 <td class="note">{a.note}</td>
@@ -445,6 +449,25 @@ const breadcrumbSchema = JSON.stringify({
         It also has no separate line for purchase costs such as VAT, notary fees or the furniture pack. Enter the all-in price as your purchase price and they are covered. The <a href="#hidden-costs">monthly costs table</a> above shows what the running cost figure is made of.
         Both work in your favour when comparing against the residential markets in the table below, which are also
         quoted gross.
+      </p>
+
+      <h2 id="lombok">Using the calculator for a Lombok villa</h2>
+      <p>
+        Lombok is a newer short-let market than Bali, and the inputs need to come down to match. AirDNA tracks about
+        1,550 short-let listings in Central Lombok, the regency that covers Kuta and Mandalika. Across all of them it puts
+        occupancy at about <strong>60 percent</strong> and the average night at about <strong>$108</strong> in 2026.
+        Those figures include guesthouse rooms and small studios, so a whole villa should earn more a night. It should
+        not be assumed to fill more nights.
+      </p>
+      <ol class="calc-steps">
+        <li><strong>Occupancy.</strong> Start at 55 to 60 percent, not the Bali default of 72. Lombok demand peaks in the dry season and around the Mandalika MotoGP weekend, and drops off more than Bali does outside them.</li>
+        <li><strong>Nightly rate.</strong> Take it from finished villas of the same size within walking distance of the one you are looking at, not from the developer's projection.</li>
+        <li><strong>Running costs.</strong> Ask whether the villa has backup power and its own water supply, and add what they cost to run. Then use the <a href="#hidden-costs">monthly costs table</a> above as a checklist.</li>
+        <li><strong>Tax.</strong> The 10 percent default is the Badung hotel tax rate. Confirm the rate with Central Lombok before you rely on the net figure.</li>
+      </ol>
+      <p>
+        If a Lombok villa still clears 10 percent net on those inputs, it is worth a closer look. If it only works at
+        Bali occupancy, the yield in the brochure is a Bali number on a Lombok property.
       </p>
 
       <h2>How Bali compares to other markets</h2>
