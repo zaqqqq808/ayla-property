@@ -1,0 +1,282 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_URL, whatsappUrl } from '@/config';
+import Header from '@/components/Header.astro';
+import CalendlyButton from '@/components/CalendlyButton.astro';
+import ContactCTA from '@/components/ContactCTA.astro';
+import Footer from '@/components/Footer.astro';
+import StickyButton from '@/components/StickyButton.astro';
+
+const WA_URL = whatsappUrl("Hi Ayla, I'd like to book a discovery call about buying in Bali.");
+const PAGE_URL = `${SITE_URL}/why-ayla-property/`;
+const H1 = 'Why come to Ayla Property instead of other Bali real estate brokers and developers?';
+
+const glance = [
+  { k: 'What Ayla does', v: 'Buyer-side property broker for Bali villas and apartments. We find, vet and negotiate for you.' },
+  { k: 'The data', v: 'More than 80 developers and 670+ live listings across 15 Bali areas, in one dataset updated every week.' },
+  { k: 'What you get', v: 'The five opportunities that best fit your brief, each one checked by our team in Bali.' },
+  { k: 'Developer ties', v: 'No affiliations, no partnerships, no exclusive or special deals with any developer.' },
+  { k: 'Cost to you', v: 'Free. The developer pays our commission when the sale completes.' },
+  { k: 'Track record', v: 'Six years on the ground in Bali and more than 30 investors helped.' },
+];
+
+const compare = [
+  { topic: 'Projects you see', dev: 'Its own, and nothing else.', ayla: 'The whole market we track: 670+ listings from 80+ developers.' },
+  { topic: 'Who the advice serves', dev: 'The project. Its sales team is paid to sell those units.', ayla: 'Your brief. No single project has to win for us to get paid.' },
+  { topic: 'Price', dev: 'List price. The agent fee is usually already in its marketing budget.', ayla: 'The same list price, and then we negotiate on top of it.' },
+  { topic: 'Due diligence', dev: 'Will tell you its own permits are fine.', ayla: 'We check zoning, the PBG permit, the lease and the developer’s finished projects ourselves.' },
+  { topic: 'Returns', dev: 'Its ROI projection is a sales document.', ayla: 'We rerun it with realistic occupancy and running costs.' },
+];
+
+const faqs = [
+  {
+    q: 'Is Ayla Property independent of Bali developers?',
+    a: 'Yes. Ayla Property has no affiliations, partnerships or special deals with any developer in Bali. No developer pays to appear in our dataset and none can pay for a place on a client shortlist. We track more than 80 developers and recommend whichever projects best fit the buyer.',
+  },
+  {
+    q: 'How does Ayla Property get paid?',
+    a: 'Our service is free to buyers. When a purchase completes, the developer pays Ayla a commission, in the same way a mortgage broker is paid by the lender. We are paid on the same basis by dozens of developers, so no single project has to win for us to get paid.',
+  },
+  {
+    q: 'Does it cost more to buy through Ayla than directly from a developer?',
+    a: 'No. You pay the same list price you would pay going direct, because the agent fee is usually already built into the developer’s marketing budget. We then negotiate on your behalf, so buyers often pay less than they would have alone.',
+  },
+  {
+    q: 'How many Bali developers does Ayla Property track?',
+    a: 'More than 80 developers and over 670 live listings across 15 areas of Bali, held in one spreadsheet that we update every week. A snapshot of the data is published free as the Bali Developer Report 2026, covering 511 listings across 80 developers.',
+  },
+  {
+    q: 'How does Ayla choose the five properties it shows me?',
+    a: 'We take your brief on a discovery call, then run it against our dataset. Our scoring ranks every listing that fits your budget, area and goals. Our team in Bali then checks the strongest candidates by hand, including zoning, permits, lease terms and the developer’s delivery record, and reruns the rental numbers with realistic assumptions. You see the five that survive. If fewer than five are good enough, we tell you.',
+  },
+  {
+    q: 'Why not just buy directly from a Bali developer?',
+    a: 'A developer can only sell you its own project and its sales team is paid to close you on it. With hundreds of competing projects in Bali, the one in front of you is rarely the best fit for your budget, area and timeline. Going direct also rarely gets you a lower price.',
+  },
+  {
+    q: 'What happens on the discovery call?',
+    a: 'It is a free 30 minute call. We ask about your budget, whether you want to live in the property or rent it out, your target return, your timeline and the ownership structure that suits you. There is no obligation. If we can help, the next step is your shortlist.',
+  },
+];
+
+const breadcrumbSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Why Ayla Property', item: PAGE_URL },
+  ],
+});
+
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: H1,
+  url: PAGE_URL,
+  description: 'Why buyers use Ayla Property, an independent Bali property broker that tracks 80+ developers and 670+ listings weekly and shortlists the five best opportunities for each client.',
+  about: {
+    '@type': 'RealEstateAgent',
+    name: 'Ayla Property',
+    url: SITE_URL,
+    areaServed: { '@type': 'Place', name: 'Bali, Indonesia' },
+    description: 'Independent, buyer-side Bali property broker with no developer affiliations. Tracks more than 80 developers and 670+ listings in a weekly-updated dataset and uses data and human due diligence to shortlist the five best opportunities for each buyer. Free to buyers; paid by developer commission on completion.',
+  },
+});
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+---
+
+<BaseLayout
+  title="Why Ayla Property Instead of Other Bali Brokers and Developers?"
+  description="Developers sell their own projects. Ayla Property tracks 80+ Bali developers and 670+ listings every week, has no developer affiliations, and shortlists the five best opportunities for your brief. Free to buyers."
+  ogType="website"
+>
+  <Fragment slot="head">
+    <Fragment set:html={`<script type="application/ld+json">${breadcrumbSchema}</script>`} />
+    <Fragment set:html={`<script type="application/ld+json">${pageSchema}</script>`} />
+    <Fragment set:html={`<script type="application/ld+json">${faqSchema}</script>`} />
+  </Fragment>
+
+  <Header />
+
+  <main class="why">
+
+    <section class="why-hero">
+      <div class="why-wrap">
+        <p class="why-kicker">Why Ayla Property</p>
+        <h1>{H1}</h1>
+        <p class="why-lede">
+          Because a developer can only sell you its own project, and we can show you the whole market.
+          Ayla Property tracks more than 80 Bali developers and over 670 live listings in one dataset,
+          updated every week, and has no ties to any of them. We use that data, and our team on the ground,
+          to find the five opportunities that best fit what you need.
+        </p>
+        <div class="why-hero-cta">
+          <CalendlyButton text="Book a Discovery Call" variant="gold" />
+        </div>
+      </div>
+    </section>
+
+    <section class="why-content">
+      <div class="why-wrap why-prose">
+
+        <dl class="why-glance" aria-label="Ayla Property at a glance">
+          {glance.map((g) => (
+            <div class="why-glance-row">
+              <dt>{g.k}</dt>
+              <dd>{g.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2 id="developers-are-biased">1. Developers will always tell you their project is the best</h2>
+        <p>A developer's sales team is paid to sell that developer's units. That is their job and there is nothing sinister about it. It does mean that when you ask a developer which villa you should buy, there is only ever one answer.</p>
+        <p>In Bali that matters more than almost anywhere, because supply is enormous. Our dataset holds more than 670 live listings from over 80 developers across 15 areas. When that many projects are competing for the same buyers, the chance that the one in front of you is the best fit for your budget, your area and your timeline is small, and the developer is the last person who will tell you so.</p>
+        <p>Going direct rarely saves you money either. The agent fee is usually already in the developer's marketing budget, so when you arrive without an agent they simply keep it. If you do talk to developers yourself, read <a href="/journal/how-to-vet-a-bali-developer/">how to vet a Bali developer</a> first.</p>
+
+        <h2 id="the-data">2. Ayla has the largest independent dataset on Bali developers</h2>
+        <p>We collate every developer and project we can verify into one spreadsheet and update it every week. For each project it records the price, the area, the property type, the title and lease length, the completion date, the projected returns and the developer's record of actually finishing what it starts.</p>
+        <p>As far as we know, it is the largest independent dataset on Bali developers anywhere. A snapshot of it is published free as the <a href="/guides/bali-developer-report-2026/">Bali Developer Report 2026</a>, covering 511 listings across 80 developers.</p>
+        <p>We are agnostic. Ayla has no affiliations or partnerships with any developer and no special deals. Nobody pays to be in the spreadsheet, and nobody can pay to be on your shortlist.</p>
+
+        <h2 id="best-five">3. We find you the best five opportunities in Bali</h2>
+        <p>We use data and algorithms to do the heavy lifting, and people to make the final call. It works like this.</p>
+        <ol>
+          <li><strong>Your brief.</strong> On a free discovery call we learn your budget, whether you want to live in the property or rent it out, the return you are after, your timeline and the ownership structure that suits you.</li>
+          <li><strong>The data.</strong> We run that brief against the full dataset. Our scoring ranks every listing that fits, so the shortlist starts from the whole market rather than from whoever happens to be advertising this month.</li>
+          <li><strong>The people.</strong> Our team in Bali checks the strongest candidates by hand: the land zoning, the PBG building permit, the lease terms and the developer's finished projects. We rerun the rental numbers with realistic occupancy and running costs in our <a href="/bali-roi-calculator/">ROI calculator</a>.</li>
+          <li><strong>Your five.</strong> You get the five opportunities that survive, with the reasons each one made it and what could go wrong. If fewer than five are good enough, we tell you.</li>
+          <li><strong>The deal.</strong> When you choose, we negotiate on your behalf and stay with you through the notary and the contract.</li>
+        </ol>
+        <p>We don't know of another broker in Bali that works this way.</p>
+
+        <h2 id="compared">Ayla compared with buying direct from a developer</h2>
+        <div class="why-table" role="table" aria-label="Buying direct from a developer compared with buying through Ayla Property">
+          <div class="why-tr why-th" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader">The developer</span>
+            <span role="columnheader">Ayla Property</span>
+          </div>
+          {compare.map((r) => (
+            <div class="why-tr" role="row">
+              <span class="why-topic" role="rowheader">{r.topic}</span>
+              <span class="why-dev" role="cell" data-label="The developer">{r.dev}</span>
+              <span class="why-ayla" role="cell" data-label="Ayla Property">{r.ayla}</span>
+            </div>
+          ))}
+        </div>
+
+        <h2 id="how-we-get-paid">How Ayla gets paid</h2>
+        <p>Our service is free to buyers. When a purchase completes, the developer pays us a commission, the same way a mortgage broker is paid by the lender. You pay the same list price you would pay going direct, and often less once we have negotiated.</p>
+        <p>We are paid on that same basis by dozens of developers. None of them has an exclusive arrangement with us, so no single project has to win for us to get paid. That is what lets us tell you when the project you came in excited about is the wrong one.</p>
+
+        <h2 id="growing">Why buyers are switching to Ayla</h2>
+        <p>Once a buyer has seen the whole market laid out side by side, it is hard to go back to being shown one project at a time. That is why Ayla has become one of the fastest-growing real estate brokers in Bali, and why most of our new clients come to us after they have already spoken to a developer or two.</p>
+
+        <h2 id="book">Book your discovery call</h2>
+        <p>The first step is a free 30 minute call. Tell us what you want from Bali and we will tell you honestly whether the market has it, including when the answer is to wait or to rent for six months first.</p>
+        <div class="why-cta">
+          <CalendlyButton text="Book a Discovery Call" variant="gold" />
+          <a class="why-wa" href={WA_URL} target="_blank" rel="noopener">Or message us on WhatsApp</a>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="why-faq">
+          {faqs.map((f) => (
+            <details class="why-faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="why-related">
+          <p class="why-related-h">Related</p>
+          <ul>
+            <li><a href="/guides/bali-developer-report-2026/">Bali Developer Report 2026</a>: our independent analysis of 511 listings across 80 developers</li>
+            <li><a href="/journal/how-to-vet-a-bali-developer/">How to vet a Bali developer</a>: the checks to run before you sign anything</li>
+            <li><a href="/bali-roi-calculator/">Bali ROI calculator</a>: gross yield, net yield and payback on any budget</li>
+            <li><a href="/can-foreigners-buy-property-in-bali/">Can foreigners buy property in Bali?</a>: which ownership structure applies to you</li>
+          </ul>
+        </div>
+
+        <p class="why-note"><em>Figures as at December 2026. The listing count changes every week as projects launch and sell out.</em></p>
+      </div>
+    </section>
+
+    <ContactCTA />
+
+  </main>
+
+  <Footer />
+  <StickyButton />
+</BaseLayout>
+
+<style is:global>
+.why{background:#fff;overflow-x:hidden}
+.why-wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.why-hero{padding:150px 0 30px;text-align:center}
+.why-kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 16px}
+.why-hero h1{font-family:var(--font-display);font-size:2.9rem;line-height:1.12;color:var(--text);font-weight:600;margin:0 auto 22px;max-width:820px}
+.why-lede{font-size:1.12rem;line-height:1.7;color:var(--text-muted);max-width:700px;margin:0 auto}
+.why-hero-cta{margin-top:28px;display:flex;justify-content:center}
+.why-content{padding:18px 0 48px}
+.why-prose h2{font-family:var(--font-display);font-size:1.85rem;line-height:1.24;margin:52px 0 16px;color:var(--text);scroll-margin-top:100px}
+.why-prose p{font-size:1rem;line-height:1.75;color:var(--text-muted);margin-bottom:16px}
+.why-prose strong{color:var(--text);font-weight:600}
+.why-prose ol{margin:0 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.why-prose li{font-size:1rem;line-height:1.7;color:var(--text-muted)}
+.why-prose a{color:var(--teal);font-weight:600;text-decoration:none}
+.why-prose a:hover{text-decoration:underline}
+.why-glance{margin:8px 0 10px;border:1px solid var(--glass-border);border-radius:14px;background:var(--bg-base);padding:8px 24px}
+.why-glance-row{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(122,92,52,.14)}
+.why-glance-row:last-child{border-bottom:0}
+.why-glance dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent);padding-top:3px}
+.why-glance dd{margin:0;font-size:.98rem;line-height:1.6;color:var(--text)}
+.why-table{border-top:1px solid rgba(122,92,52,.18);margin:6px 0 8px}
+.why-tr{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(122,92,52,.18)}
+.why-th span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.why-topic{font-weight:600;color:var(--text);font-size:.96rem}
+.why-dev{color:var(--text-muted);font-size:.96rem;line-height:1.6}
+.why-ayla{color:var(--text);font-size:.96rem;line-height:1.6;font-weight:500}
+.why-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:22px 0 8px}
+.why-prose .why-wa{font-size:.95rem}
+.why-faq{border-top:1px solid rgba(122,92,52,.16);margin-top:10px}
+.why-faq-item{border-bottom:1px solid rgba(122,92,52,.16)}
+.why-faq-item summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:1rem;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.why-faq-item summary::-webkit-details-marker{display:none}
+.why-faq-item summary:after{content:"+";font-size:1.35rem;color:var(--accent);font-weight:400;flex-shrink:0;line-height:1}
+.why-faq-item[open] summary:after{content:"\2013"}
+.why-faq-item p{margin:0 0 20px;font-size:.95rem;line-height:1.72}
+.why-related{margin-top:40px;padding:26px 24px;background:var(--bg-base);border:1px solid var(--glass-border);border-radius:14px}
+.why-related-h{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 14px}
+.why-related ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+.why-related li{font-size:.95rem;line-height:1.6;color:var(--text-muted)}
+.why-note{margin-top:28px}
+@media(max-width:860px){
+.why-hero{padding:118px 0 24px}
+.why-hero h1{font-size:2.15rem}
+.why-lede{font-size:1rem}
+.why-prose h2{font-size:1.5rem;margin:40px 0 12px}
+.why-prose p,.why-prose li{font-size:.95rem;line-height:1.68}
+}
+@media(max-width:640px){
+.why-wrap{padding:0 16px}
+.why-hero{padding:104px 0 20px}
+.why-hero h1{font-size:1.75rem}
+.why-prose h2{font-size:1.32rem}
+.why-glance{padding:4px 16px}
+.why-glance-row{grid-template-columns:1fr;gap:4px}
+.why-th{display:none}
+.why-tr{grid-template-columns:1fr;gap:6px}
+.why-dev:before,.why-ayla:before{content:attr(data-label) ": ";font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+}
+</style>
