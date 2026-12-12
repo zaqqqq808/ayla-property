@@ -480,7 +480,7 @@ a:focus-visible{outline:2px solid rgba(180,80,42,0.55);outline-offset:3px;border
 /* ============ FOOTER ============ */
 .site-footer{border-top:1px solid var(--glass-border);background:rgba(245,238,221,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:64px 0 40px}
 .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;align-items:flex-start}
-.footer-logo img{height:42px}
+.footer-logo img{height:42px;width:auto}
 .footer-tag{color:var(--text-muted);font-size:.9rem;margin-top:14px}
 .footer-links{display:grid;grid-template-columns:repeat(2,minmax(170px,1fr));gap:8px 40px}
 .footer-links a{color:var(--text-muted);font-size:.93rem;padding:6px 0;display:inline-block;transition:color .2s}
